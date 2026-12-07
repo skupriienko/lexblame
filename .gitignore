@@ -12,3 +12,8 @@ build/
 mutants/
 .mutmut-cache
 rust/target/
+
+# Standardized Python / Rust / Test ignores
+target/
+*.so
+.env
