@@ -1,11 +1,11 @@
 # Commercial License & Community Grant (`LICENSE-COMMERCIAL.md`)
 
-**Copyright (c) 2026 Serhii Kupriienko (`lex-blame-citations`). All rights reserved.**
+**Copyright (c) 2026 Serhii Kupriienko (`lexblame`). All rights reserved.**
 
 This repository operates under an **Open-Core Dual-Contour Model** combining an open-source core (**`Apache-2.0`**, [`LICENSE`](LICENSE)) with a commercial **Common Paper Software License Agreement (Version 1.0)** Cover Page (`$129.00/mo` Org tier).
 
 ## 1. Permanently Open-Source Core (`Apache-2.0`)
-- Local CLI (`lex-blame-citations diff-amendments`, `audit-citations`, `validate-doi`, `verify-isbn`, `verify-issn`, `audit-bundle`, `verify-license`, `benchmark`)
+- Local CLI (`lexblame diff-amendments`, `audit-citations`, `validate-doi`, `verify-isbn`, `verify-issn`, `audit-bundle`, `verify-license`, `benchmark`)
 - Pure Safe Rust core (`rust/src/lib.rs`, `lex-blame-worker`) and Python fallback parity engines
 
 ## 2. Common Paper Software License Agreement (v1.0)

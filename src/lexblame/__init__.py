@@ -1,4 +1,4 @@
-"""lex-blame-citations: Regulatory amendment differ and bibliographic citation auditor."""
+"""lexblame: Regulatory amendment differ and bibliographic citation auditor."""
 from __future__ import annotations
 
 from .lex_engine import audit_regulatory_bundle
@@ -31,4 +31,4 @@ __all__ = [
     "verify_license_token",
 ]
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"

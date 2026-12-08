@@ -1,16 +1,16 @@
-"""Fuzz tests for lex-blame-citations."""
+"""Fuzz tests for lexblame."""
 from __future__ import annotations
 
 import io
 
-from lex_blame_citations import (
+from lexblame import (
     audit_bibliographic_citations_raw,
     diff_lex_amendments_raw,
     validate_doi_raw,
     verify_isbn_raw,
     verify_issn_raw,
 )
-from lex_blame_citations.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
+from lexblame.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
 
 
 def test_fuzz_empty_and_malformed_inputs() -> None:

@@ -1,7 +1,7 @@
-"""Unit tests for lex-blame-citations."""
+"""Unit tests for lexblame."""
 from __future__ import annotations
 
-from lex_blame_citations import (
+from lexblame import (
     audit_bibliographic_citations_raw,
     audit_regulatory_bundle,
     diff_lex_amendments_raw,

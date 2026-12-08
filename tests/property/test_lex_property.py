@@ -1,10 +1,10 @@
-"""Hypothesis property tests for lex-blame-citations."""
+"""Hypothesis property tests for lexblame."""
 from __future__ import annotations
 
 from hypothesis import given
 from hypothesis import strategies as st
 
-from lex_blame_citations import (
+from lexblame import (
     audit_bibliographic_citations_raw,
     diff_lex_amendments_raw,
     validate_doi_raw,

@@ -1,4 +1,4 @@
-"""Integration tests for lex-blame-citations CLI, MCP server, and 0-Cyrillic purity."""
+"""Integration tests for lexblame CLI, MCP server, and 0-Cyrillic purity."""
 from __future__ import annotations
 
 import io
@@ -6,8 +6,8 @@ import json
 import re
 from pathlib import Path
 
-from lex_blame_citations.cli import main as cli_main
-from lex_blame_citations.mcp_server import PROTOCOL_VERSION, TOOLS, run_stdio_server
+from lexblame.cli import main as cli_main
+from lexblame.mcp_server import PROTOCOL_VERSION, TOOLS, run_stdio_server
 
 
 def test_cli_and_mcp_roundtrip(tmp_path: Path) -> None:

@@ -1,4 +1,4 @@
-"""Command-line interface for lex-blame-citations (9 subcommands)."""
+"""Command-line interface for lexblame (9 subcommands)."""
 from __future__ import annotations
 
 import argparse
@@ -24,7 +24,7 @@ def _emit(data: Any) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="lex-blame-citations",
+        prog="lexblame",
         description="Regulatory amendment differ and bibliographic citation auditor.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

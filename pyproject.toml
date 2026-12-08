@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "lex-blame-citations"
-version = "1.0.0"
-description = "Zero-dependency clause-level regulatory amendment differ (modal shifts, numeric mutations, blame lineage) and deterministic DOI/ISBN/ISSN/domain bibliographic citation auditor with Pure Safe Rust core, CLI, and MCP server."
+name = "lexblame"
+version = "1.0.1"
+description = "Catch silent regulatory modal shifts (shall -> may), numeric threshold mutations, and hallucinated DOIs/ISBNs/ISSNs in legal and research drafts before review."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -40,20 +40,22 @@ dev = [
 ]
 
 [project.scripts]
-lex-blame-citations = "lex_blame_citations.cli:main"
-lex-blame-citations-mcp = "lex_blame_citations.mcp_server:main"
+lexblame = "lexblame.cli:main"
+lexblame-mcp = "lexblame.mcp_server:main"
+lex-blame-citations = "lexblame.cli:main"
+lex-blame-citations-mcp = "lexblame.mcp_server:main"
 
 [project.urls]
-Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/lex-blame-citations"
-Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/lex-blame-citations/issues"
+Homepage = "https://github.com/skupriienko/lexblame"
+Repository = "https://github.com/skupriienko/lexblame.git"
+Interactive_Lab = "https://skupriienko.github.io/lexblame/"
+Issues = "https://github.com/skupriienko/lexblame/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-lex_blame_citations = ["py.typed"]
+lexblame = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

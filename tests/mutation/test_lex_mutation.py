@@ -1,7 +1,7 @@
-"""Deterministic mutation tests for lex-blame-citations."""
+"""Deterministic mutation tests for lexblame."""
 from __future__ import annotations
 
-from lex_blame_citations import (
+from lexblame import (
     audit_bibliographic_citations_raw,
     diff_lex_amendments_raw,
     verify_isbn_raw,

@@ -18,7 +18,7 @@ _MODAL_RANKS: dict[str, int] = {
 
 
 def ping() -> dict[str, Any]:
-    return {"worker": "python-fallback", "version": "1.0.0", "forbid_unsafe": True}
+    return {"worker": "python-fallback", "version": "1.0.1", "forbid_unsafe": True}
 
 
 def _extract_modals(text: str) -> list[str]:

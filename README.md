@@ -1,53 +1,48 @@
-# Lex-Blame & Citations
+# lexblame
 
-Clause-level regulatory amendment differ and deterministic bibliographic citation auditor with a Pure Safe Rust core.
+[![CI](https://github.com/skupriienko/lexblame/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/lexblame/actions/workflows/ci.yml) [![Python 3.10+](https://img.shields.io/badge/python-3.10+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/) [![Safe Rust](https://img.shields.io/badge/rust-%23![forbid(unsafe__code)]-DEA584.svg?logo=rust&logoColor=black)](rust/Cargo.toml) [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg)](pyproject.toml) [![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg)](https://modelcontextprotocol.io/) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-[![CI](https://github.com/skupriienko/lex-blame-citations/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/lex-blame-citations/actions/workflows/ci.yml) [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/) [![Safe Rust](https://img.shields.io/badge/rust-%23![forbid(unsafe__code)]-DEA584.svg?logo=rust&logoColor=black)](rust/Cargo.toml) [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg)](pyproject.toml) [![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg)](https://modelcontextprotocol.io/) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
+Catch silent regulatory modal shifts (`shall` -> `may`), numeric threshold mutations, and hallucinated DOIs, ISBNs, or ISSNs in legal and research drafts before review.
 
-## Why It Exists & First-Principles Architecture
+## The Problem
 
-Legal, compliance, and research teams routinely miss subtle modal shifts (`shall` -> `may`) or numeric threshold mutations buried inside amended regulations, while LLM-generated drafts frequently hallucinate DOIs, ISBNs, ISSNs, or unverified domains. `lex-blame-citations` provides deterministic, zero-dependency clause lineage diffing and checksum-verified citation auditing backed by an optional Pure Safe Rust (`#![forbid(unsafe_code)]`) worker for high-throughput batch pipelines.
-
-| Module | Responsibility |
-| :--- | :--- |
-| `lex_engine.py` | Composite regulatory amendment & bibliographic citation audit engine |
-| `fallback.py` / `worker.py` | Pure-Python parity engine and line-delimited JSON stdio client for Rust `lex-blame-worker` |
-| `models.py` | Typed records (`AmendmentRecord`, `CitationAuditReport`) for clause diffs and citation findings |
-| `cli.py` | 9-subcommand CLI (`diff-amendments`, `audit-citations`, `validate-doi`, `verify-isbn`, `verify-issn`, `audit-bundle`, `verify-license`, `benchmark`, `mcp`) |
-| `mcp_server.py` | Zero-dependency stdio JSON-RPC 2.0 MCP server (`2026-07-28`) |
-| `license_guard.py` | Offline and online HMAC-SHA256 commercial license verification |
-| `rust/` | Pure Safe Rust (`#![forbid(unsafe_code)]`) core worker with deterministic Python parity |
+Line-by-line text diffs bury high-risk obligation changes—turning a mandatory `shall` into an optional `may`, or altering a retention window from `90` to `30` days—inside formatting noise. Meanwhile, LLM-assisted research and compliance drafts routinely fabricate plausible-looking DOIs, ISBNs, ISSNs, or cite unapproved domains. `lexblame` pairs deterministic clause-lineage diffing with offline checksum and domain verification, backed by an optional `#![forbid(unsafe_code)]` Rust stdio worker.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/lex-blame-citations.git"
+pip install "git+https://github.com/skupriienko/lexblame.git"
 ```
 
-Optional Pure Safe Rust worker build:
+Optional Pure Safe Rust worker build (falls back to exact-parity pure Python automatically if not built):
 
 ```bash
 cargo build --release --manifest-path rust/Cargo.toml
 ```
 
-## CLI Quickstart
+## Quickstart
+
+### CLI
 
 ```bash
-python -m lex_blame_citations.cli validate-doi 10.1000/182
-python -m lex_blame_citations.cli verify-isbn 978-0-306-40615-7
-python -m lex_blame_citations.cli diff-amendments base_clauses.json head_clauses.json
-python -m lex_blame_citations.cli audit-citations draft.md --allow-domain doi.org
+lexblame validate-doi 10.1000/182
+lexblame verify-isbn 978-0-306-40615-7
+lexblame verify-issn 0378-5955
+lexblame diff-amendments base_clauses.json head_clauses.json
+lexblame audit-citations draft.md --allow-domain doi.org
 ```
 
-## Python API Quickstart
+Available CLI subcommands: `diff-amendments`, `audit-citations`, `validate-doi`, `verify-isbn`, `verify-issn`, `audit-bundle`, `verify-license`, `benchmark`, `mcp`.
+
+### Python API
 
 ```python
-from lex_blame_citations import (
+from lexblame import (
+    audit_bibliographic_citations_raw,
+    diff_lex_amendments_raw,
     validate_doi_raw,
     verify_isbn_raw,
     verify_issn_raw,
-    diff_lex_amendments_raw,
-    audit_bibliographic_citations_raw,
 )
 
 doi_ok = validate_doi_raw("10.1000/182")
@@ -55,20 +50,52 @@ isbn_ok = verify_isbn_raw("978-0-306-40615-7")
 issn_ok = verify_issn_raw("0378-5955")
 ```
 
-## MCP Server Configuration
+See [examples/quickstart.py](examples/quickstart.py) for a full runnable walkthrough.
 
-`lex-blame-citations` ships a zero-dependency stdio JSON-RPC 2.0 MCP server (`2026-07-28`) exposing: `lex_diff_amendments`, `lex_audit_citations`, `lex_validate_doi`, `lex_verify_isbn`, `lex_verify_issn`, `lex_audit_bundle`, `lex_verify_license`, `lex_benchmark`.
+### MCP Server (Stdio JSON-RPC 2.0)
 
 ```json
 {
   "mcpServers": {
-    "lex-blame-citations": {
-      "command": "lex-blame-citations-mcp",
+    "lexblame": {
+      "command": "lexblame-mcp",
       "args": []
     }
   }
 }
 ```
+
+Exposed MCP tools: `lex_diff_amendments`, `lex_audit_citations`, `lex_validate_doi`, `lex_verify_isbn`, `lex_verify_issn`, `lex_audit_bundle`, `lex_verify_license`, `lex_benchmark`.
+
+## Technical Architecture & Specialist Reference
+
+- **`lexblame/lex_engine.py`**: Composite regulatory amendment and bibliographic citation audit engine (`audit_regulatory_bundle`).
+- **`lexblame/rust_core/`**: Rust-first dispatch (`__init__.py`) to `lex-blame-worker --worker` over newline-delimited JSON stdio (`worker.py`), with deterministic pure-Python parity (`fallback.py`).
+- **`lexblame/models.py`**: Typed records (`AmendmentRecord`, `CitationAuditReport`) for clause diffs and citation findings.
+- **`lexblame/cli.py` & `lexblame/mcp_server.py`**: 9-subcommand CLI and zero-dependency stdio JSON-RPC 2.0 MCP server (`2026-07-28`).
+- **`lexblame/license_guard.py`**: Offline/online HMAC-SHA256 commercial license verification.
+- **`rust/`**: Zero-dependency `#![forbid(unsafe_code)]` Rust crate (`lex_blame_core` / `lex-blame-worker`).
+- See [docs/spec.md](docs/spec.md) for the full specification.
+
+## When NOT to Use
+
+- **Live DOI/URL resolution**: `lexblame` validates DOI syntax, ISBN-10/13 and ISSN Mod-11 checksums, and domain allow/blocklists completely offline; it does not query Crossref or check whether a URL returns HTTP 200.
+- **Scanned PDFs or OCR**: Input must be extracted text or structured clause JSON; `lexblame` does not perform PDF parsing or OCR.
+- **Full semantic legal interpretation**: Clause diffing flags modal shifts and numeric mutations deterministically, not case-law equivalence.
+
+## Development & Verification
+
+```bash
+pytest -q
+cargo test --manifest-path rust/Cargo.toml -q
+python examples/quickstart.py
+```
+
+See [SECURITY.md](SECURITY.md) for vulnerability reporting.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
 
 ## License
 

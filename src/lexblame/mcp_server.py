@@ -1,4 +1,4 @@
-"""Zero-dependency Stdio JSON-RPC 2.0 MCP Server (protocolVersion 2026-07-28) for lex-blame-citations."""
+"""Zero-dependency Stdio JSON-RPC 2.0 MCP Server (protocolVersion 2026-07-28) for lexblame."""
 from __future__ import annotations
 
 import json
@@ -16,8 +16,8 @@ from .rust_core import (
     verify_issn_raw,
 )
 
-SERVER_NAME = "lex-blame-citations-mcp"
-SERVER_VERSION = "1.0.0"
+SERVER_NAME = "lexblame-mcp"
+SERVER_VERSION = "1.0.1"
 PROTOCOL_VERSION = "2026-07-28"
 MAX_STDIN_LINE_BYTES = 4_194_304
 
