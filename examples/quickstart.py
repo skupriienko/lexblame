@@ -1,4 +1,5 @@
 """Runnable quickstart example for lexblame."""
+
 from __future__ import annotations
 
 import json

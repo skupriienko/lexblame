@@ -1,4 +1,5 @@
 """Integration tests for lexblame CLI, MCP server, and 0-Cyrillic purity."""
+
 from __future__ import annotations
 
 import io
@@ -15,16 +16,35 @@ def test_cli_and_mcp_roundtrip(tmp_path: Path) -> None:
     head_f = tmp_path / "head.json"
     doc_f = tmp_path / "doc.md"
 
-    base_f.write_text(json.dumps([{"id": "s1", "text": "MAY log 30 days", "author": "a"}]), encoding="utf-8")
-    head_f.write_text(json.dumps([{"id": "s1", "text": "SHALL log 14 days", "author": "b"}]), encoding="utf-8")
-    doc_f.write_text("See 10.1000/182 and ISBN 978-0-306-40615-7 and ISSN 0378-5955.", encoding="utf-8")
+    base_f.write_text(
+        json.dumps([{"id": "s1", "text": "MAY log 30 days", "author": "a"}]), encoding="utf-8"
+    )
+    head_f.write_text(
+        json.dumps([{"id": "s1", "text": "SHALL log 14 days", "author": "b"}]), encoding="utf-8"
+    )
+    doc_f.write_text(
+        "See 10.1000/182 and ISBN 978-0-306-40615-7 and ISSN 0378-5955.", encoding="utf-8"
+    )
 
     assert cli_main(["diff-amendments", str(base_f), str(head_f)]) == 0
     assert cli_main(["audit-citations", str(doc_f)]) == 0
     assert cli_main(["validate-doi", "10.1000/182"]) == 0
     assert cli_main(["verify-isbn", "978-0-306-40615-7"]) == 0
     assert cli_main(["verify-issn", "0378-5955"]) == 0
-    assert cli_main(["audit-bundle", "--base-json", str(base_f), "--head-json", str(head_f), "--doc-file", str(doc_f)]) == 0
+    assert (
+        cli_main(
+            [
+                "audit-bundle",
+                "--base-json",
+                str(base_f),
+                "--head-json",
+                str(head_f),
+                "--doc-file",
+                str(doc_f),
+            ]
+        )
+        == 0
+    )
     assert cli_main(["verify-license"]) == 0
     assert cli_main(["benchmark", "--iterations", "10"]) == 0
 
@@ -32,7 +52,12 @@ def test_cli_and_mcp_roundtrip(tmp_path: Path) -> None:
         {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
         {"jsonrpc": "2.0", "method": "notifications/initialized"},
         {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
-        {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "lex_verify_license", "arguments": {}}},
+        {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {"name": "lex_verify_license", "arguments": {}},
+        },
     ]
     stdin = io.StringIO("\n".join(json.dumps(r) for r in reqs) + "\n")
     stdout = io.StringIO()

@@ -1,4 +1,5 @@
 """Fuzz tests for lexblame."""
+
 from __future__ import annotations
 
 import io

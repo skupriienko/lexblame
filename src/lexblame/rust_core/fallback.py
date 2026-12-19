@@ -1,4 +1,5 @@
 """Pure-Python fallback with exact algorithmic parity to Pure Safe Rust lex_blame_core."""
+
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
@@ -57,7 +58,13 @@ def _extract_numbers(text: str) -> list[str]:
             while i < n:
                 if text[i].isascii() and text[i].isdigit():
                     i += 1
-                elif text[i] == "." and not has_dot and i + 1 < n and text[i + 1].isascii() and text[i + 1].isdigit():
+                elif (
+                    text[i] == "."
+                    and not has_dot
+                    and i + 1 < n
+                    and text[i + 1].isascii()
+                    and text[i + 1].isdigit()
+                ):
                     has_dot = True
                     i += 1
                 else:
@@ -137,7 +144,11 @@ def diff_lex_amendments(
             if bm and hm and bm[0] != hm[0]:
                 modal_shift_count += 1
                 modal_shift = f"{bm[0]} -> {hm[0]}"
-                severity = "critical" if _MODAL_RANKS.get(hm[0], 0) > _MODAL_RANKS.get(bm[0], 0) else "moderate"
+                severity = (
+                    "critical"
+                    if _MODAL_RANKS.get(hm[0], 0) > _MODAL_RANKS.get(bm[0], 0)
+                    else "moderate"
+                )
 
             bn = _extract_numbers(b[0])
             hn = _extract_numbers(h[0])
@@ -234,9 +245,15 @@ def _extract_dois(text: str) -> list[str]:
     i = 0
     stop_chars = set("])},;\"'")
     while i + 3 < n:
-        if text[i : i + 3] == "10." and (i == 0 or not (text[i - 1].isascii() and text[i - 1].isalnum())):
+        if text[i : i + 3] == "10." and (
+            i == 0 or not (text[i - 1].isascii() and text[i - 1].isalnum())
+        ):
             start = i
-            while i < n and not (text[i].isascii() and text[i].isspace()) and text[i] not in stop_chars:
+            while (
+                i < n
+                and not (text[i].isascii() and text[i].isspace())
+                and text[i] not in stop_chars
+            ):
                 i += 1
             out.append(text[start:i].rstrip("."))
             continue
@@ -255,7 +272,9 @@ def _extract_prefixed_codes(text: str, prefix_upper: str) -> list[str]:
             while j < n and text[j] in (":", " ", "\t", "-"):
                 j += 1
             start = j
-            while j < n and ((text[j].isascii() and text[j].isdigit()) or text[j] in ("-", "X", "x")):
+            while j < n and (
+                (text[j].isascii() and text[j].isdigit()) or text[j] in ("-", "X", "x")
+            ):
                 j += 1
             if j > start:
                 out.append(text[start:j].strip("-"))
@@ -355,7 +374,13 @@ def audit_bibliographic_citations(
         elif allow_set and dom not in allow_set:
             unlisted.add(dom)
 
-    ok = not invalid_dois and not invalid_isbns and not invalid_issns and not blocked and not unlisted
+    ok = (
+        not invalid_dois
+        and not invalid_isbns
+        and not invalid_issns
+        and not blocked
+        and not unlisted
+    )
     return {
         "ok": ok,
         "doi_count": len(dois),

@@ -1,4 +1,5 @@
 """Zero-dependency Stdio JSON-RPC 2.0 MCP Server (protocolVersion 2026-07-28) for lexblame."""
+
 from __future__ import annotations
 
 import json
@@ -47,17 +48,29 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "lex_validate_doi",
         "description": "Validate DOI syntax.",
-        "inputSchema": {"type": "object", "required": ["doi"], "properties": {"doi": {"type": "string"}}},
+        "inputSchema": {
+            "type": "object",
+            "required": ["doi"],
+            "properties": {"doi": {"type": "string"}},
+        },
     },
     {
         "name": "lex_verify_isbn",
         "description": "Verify ISBN-10 or ISBN-13 checksum.",
-        "inputSchema": {"type": "object", "required": ["isbn"], "properties": {"isbn": {"type": "string"}}},
+        "inputSchema": {
+            "type": "object",
+            "required": ["isbn"],
+            "properties": {"isbn": {"type": "string"}},
+        },
     },
     {
         "name": "lex_verify_issn",
         "description": "Verify ISSN Mod-11 checksum.",
-        "inputSchema": {"type": "object", "required": ["issn"], "properties": {"issn": {"type": "string"}}},
+        "inputSchema": {
+            "type": "object",
+            "required": ["issn"],
+            "properties": {"issn": {"type": "string"}},
+        },
     },
     {
         "name": "lex_audit_bundle",
@@ -139,15 +152,25 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
             return {
                 "jsonrpc": "2.0",
                 "id": req_id,
-                "result": {"content": [{"type": "text", "text": json.dumps(payload)}], "isError": False},
+                "result": {
+                    "content": [{"type": "text", "text": json.dumps(payload)}],
+                    "isError": False,
+                },
             }
         except (KeyError, TypeError, ValueError, OSError) as exc:
             return {
                 "jsonrpc": "2.0",
                 "id": req_id,
-                "result": {"content": [{"type": "text", "text": json.dumps({"error": str(exc)})}], "isError": True},
+                "result": {
+                    "content": [{"type": "text", "text": json.dumps({"error": str(exc)})}],
+                    "isError": True,
+                },
             }
-    return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Method not found: {method}"}}
+    return {
+        "jsonrpc": "2.0",
+        "id": req_id,
+        "error": {"code": -32601, "message": f"Method not found: {method}"},
+    }
 
 
 def run_stdio_server(stdin: TextIO | None = None, stdout: TextIO | None = None) -> None:
@@ -168,7 +191,11 @@ def run_stdio_server(stdin: TextIO | None = None, stdout: TextIO | None = None) 
                 req = json.loads(raw)
                 resp = handle_rpc_request(req)
             except json.JSONDecodeError as exc:
-                resp = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": str(exc)}}
+                resp = {
+                    "jsonrpc": "2.0",
+                    "id": None,
+                    "error": {"code": -32700, "message": str(exc)},
+                }
         if resp is not None:
             out_stream.write(json.dumps(resp) + "\n")
             out_stream.flush()

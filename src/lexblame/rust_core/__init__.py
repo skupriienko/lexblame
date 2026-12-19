@@ -1,4 +1,5 @@
 """Rust-first dispatch layer with exact pure-Python fallback parity."""
+
 from __future__ import annotations
 
 import time
@@ -39,7 +40,9 @@ def diff_lex_amendments_raw(
 ) -> dict[str, Any]:
     norm_b = [dict(b) for b in base_clauses]
     norm_h = [dict(h) for h in head_clauses]
-    res = _dispatch("diff_lex_amendments", {"base_clauses": norm_b, "head_clauses": norm_h}, backend)
+    res = _dispatch(
+        "diff_lex_amendments", {"base_clauses": norm_b, "head_clauses": norm_h}, backend
+    )
     return res if res is not None else fallback.diff_lex_amendments(norm_b, norm_h)
 
 
@@ -98,7 +101,9 @@ def benchmark_backends(iterations: int = 200) -> dict[str, Any]:
         t1 = time.perf_counter()
         for _ in range(r_iters):
             diff_lex_amendments_raw(base, head, backend="rust")
-            audit_bibliographic_citations_raw(doc, allow_domains=["eur-lex.europa.eu"], backend="rust")
+            audit_bibliographic_citations_raw(
+                doc, allow_domains=["eur-lex.europa.eu"], backend="rust"
+            )
         rust_us = ((time.perf_counter() - t1) / r_iters) * 1_000_000.0
 
     speedup = round(py_us / rust_us, 2) if (rust_us is not None and rust_us > 0) else None

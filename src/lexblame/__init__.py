@@ -1,4 +1,5 @@
 """lexblame: Regulatory amendment differ and bibliographic citation auditor."""
+
 from __future__ import annotations
 
 from .lex_engine import audit_regulatory_bundle

@@ -1,4 +1,5 @@
 """Unit tests for lexblame."""
+
 from __future__ import annotations
 
 from lexblame import (

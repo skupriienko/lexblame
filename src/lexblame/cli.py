@@ -1,4 +1,5 @@
 """Command-line interface for lexblame (9 subcommands)."""
+
 from __future__ import annotations
 
 import argparse
@@ -33,7 +34,9 @@ def main(argv: list[str] | None = None) -> int:
     p_diff.add_argument("base_json", type=Path)
     p_diff.add_argument("head_json", type=Path)
 
-    p_cit = sub.add_parser("audit-citations", help="Audit DOIs, ISBNs, ISSNs, and domains in document")
+    p_cit = sub.add_parser(
+        "audit-citations", help="Audit DOIs, ISBNs, ISSNs, and domains in document"
+    )
     p_cit.add_argument("input_file", type=Path)
     p_cit.add_argument("--allow-domain", action="append", default=[])
     p_cit.add_argument("--block-domain", action="append", default=[])
@@ -52,7 +55,9 @@ def main(argv: list[str] | None = None) -> int:
     p_bun.add_argument("--head-json", type=Path, required=True)
     p_bun.add_argument("--doc-file", type=Path, required=True)
 
-    p_lic = sub.add_parser("verify-license", help="Verify Community Seed or commercial license token")
+    p_lic = sub.add_parser(
+        "verify-license", help="Verify Community Seed or commercial license token"
+    )
     p_lic.add_argument("--token", default=None)
 
     p_bench = sub.add_parser("benchmark", help="Benchmark Python fallback vs Pure Safe Rust worker")
