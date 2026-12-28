@@ -5,7 +5,6 @@
 Catch silent regulatory modal shifts (`shall` -> `may`), numeric threshold mutations, and hallucinated DOIs, ISBNs, or ISSNs in legal and research drafts before review.
 
 ## The Problem
-
 Line-by-line text diffs bury high-risk obligation changes—turning a mandatory `shall` into an optional `may`, or altering a retention window from `90` to `30` days—inside formatting noise. Meanwhile, LLM-assisted research and compliance drafts routinely fabricate plausible-looking DOIs, ISBNs, ISSNs, or cite unapproved domains. `lexblame` pairs deterministic clause-lineage diffing with offline checksum and domain verification, backed by an optional `#![forbid(unsafe_code)]` Rust stdio worker.
 
 ## Installation
@@ -21,6 +20,9 @@ cargo build --release --manifest-path rust/Cargo.toml
 ```
 
 ## Quickstart
+
+See below for `lexblame` details and runnable verification examples.
+
 
 ### CLI
 
@@ -75,7 +77,15 @@ Exposed MCP tools: `lex_diff_amendments`, `lex_audit_citations`, `lex_validate_d
 - **`lexblame/cli.py` & `lexblame/mcp_server.py`**: 9-subcommand CLI and zero-dependency stdio JSON-RPC 2.0 MCP server (`2026-07-28`).
 - **`lexblame/license_guard.py`**: Offline/online HMAC-SHA256 commercial license verification.
 - **`rust/`**: Zero-dependency `#![forbid(unsafe_code)]` Rust crate (`lex_blame_core` / `lex-blame-worker`).
-- See [docs/spec.md](docs/spec.md) for the full specification.
+- See [docs/spec.md](docs/spec.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) for the full specification.
+
+## Competitive Comparison Matrix
+
+| Capability | `lexblame` | Line-by-line `git diff` | Online Crossref Lookup |
+| :--- | :---: | :---: | :---: |
+| Regulatory modal shift (`shall`->`may`) detection | Yes | Buried in noise | No |
+| Offline DOI/ISBN/ISSN Mod-11 verification | Yes | No | Requires network |
+| Safe Rust worker + 8 MCP tools | Yes | No | No |
 
 ## When NOT to Use
 
